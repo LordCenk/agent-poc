@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>AI Prototype</h2>
+
+<div id="chat-box"></div>
+
+<input type="text" id="input" placeholder="Type something...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+async function sendMessage() {
+    let input = document.getElementById("input");
+    let message = input.value;
+
+    if (!message) return;
+
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+    const res = await fetch("/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+    });
+
+    const data = await res.json();
+
+    chatBox.innerHTML += "<p><b>AI:</b> " + data.response + "</p>";
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
